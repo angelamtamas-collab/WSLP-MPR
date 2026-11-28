@@ -1605,7 +1605,7 @@ var e=a[4],t1=a[7]+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+((e&a[5])^(~e&a[
 return H.map(function(v){return(v>>>0).toString(16).padStart(8,'0')}).join('')}
 
   // Staff password hash (SHA-256). To change the password, replace it and rebuild.
-  var HASHES=['b4863d8b7d21acbf27ae8626891932f9d039e4518012c6919dc77d5b334f75a0'];
+  var HASHES=['a79b684f528cf056392ef559e838a68c948a504e367882a57e02449a4a231da9'];
   var form=document.getElementById('gateForm'),pw=document.getElementById('gatePw'),msg=document.getElementById('gateMsg');
   function unlock(){try{sessionStorage.setItem('wslpMprUnlocked','1')}catch(err){}document.documentElement.classList.remove('locked');pw.value='';window.scrollTo(0,0);}
   form.addEventListener('submit',function(e){
