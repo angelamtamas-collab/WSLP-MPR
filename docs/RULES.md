@@ -1,0 +1,74 @@
+# How each report is filled in
+
+| Report field | Rule | Source |
+| --- | --- | --- |
+| Actual Grade | Edgenuity **Actual Grade** (AG): the grade on completed work, lowered when the student is behind pace. Never the Overall Grade. | Edgenuity |
+| Grade | Letter for the Actual Grade: A 93+, A- 90, B+ 87, B 83, B- 80, C+ 77, C 73, C- 70, D+ 67, D 60, F below 60 | Calculated |
+| Grade On Target? | Yes when the Actual Grade is 60% or above |
+| Teacher changes (web app) | The teacher can type a new Actual Grade (e.g. extra credit); the report uses it and the review screen shows the Edgenuity grade beside it. A course marked Pass/Fail shows Pass or Fail and passes at 50%. | Teacher | Calculated |
+| Contract classes (web app) | Added per student with **+ Add contract class**. The teacher fills in name, Actual Grade (blank = Not started), Pass/Fail, Percent Complete and Goal (blank = on pace). Same rules as Edgenuity courses: letter, passing at 60% (50% Pass/Fail), On Target when on pace or within 5 points of the goal. They count toward Satisfactory and appear in the summary. | Teacher |
+| Percent Complete | % (Time), rounded | Edgenuity |
+| Goal | Where the student should be today: %Time x Overall / Actual, capped at 100%. "On pace" when Actual equals Overall | Calculated |
+| Completion On Target? | Yes when on pace or within 5 points of the goal | Calculated |
+| Not started | 0% complete and no grade: "Not started", On Target No (teacher decides whether to keep it) | Edgenuity |
+| Grade Level | Grade listed in Skyward | Skyward |
+| Recipients | Student school email + every guardian email in Skyward | Skyward |
+| Subject | SV - MPR - <Month> Overviews | Fixed |
+
+## Proposed checkboxes (the teacher confirms)
+- **Satisfactory progress: Yes** when the student is passing at least half (50%) of the courses on the report, per district policy. A course passes at 60% Actual Grade, or 50% if marked Pass/Fail. Not-started courses count as not passing. Pace does not affect it.
+  and no more than a third of courses (minimum 1) are behind pace.
+- **Attendance check-ins**: Seaview/ALE absences in Skyward this month.
+- **Time engaged**: two or more courses behind pace (or the only courses behind).
+- **On-time graduation**: a course not started, a failing course, or a senior behind in two or more courses.
+- **Staff communications** and **WSLP / Intervention Plan**: only when the teacher says so.
+
+## Attendance
+- Seaview/ALE absences in Skyward → attendance concern, dates named in the comment.
+- Skyward clean but Edgenuity attendance course AG below 90% → meets attendance requirements;
+  comment reminds the student to post check-ins in Edgenuity; box unchecked.
+- Other-school absences → flagged to the teacher only.
+- Reasons for excused absences are never written into reports.
+
+## Class summary (SUMMARY <Month>.pdf, web app)
+Each download folder includes one summary for the teacher (not for families):
+- **Intervention plan needed:** every student not making Satisfactory progress, with passing count
+  and why (courses not passing, not started, Seaview/ALE absences).
+- **Watch list:** Satisfactory students who are behind pace in any course.
+- **Attendance:** absence dates and students who need to post Edgenuity check-ins.
+- **Notes to check:** students missing from either export and students with no email recipients.
+- **All students:** one line each with Satisfactory, passing count, courses behind and attendance.
+
+## Email list (EMAIL LIST <Month>.pdf, web app)
+Each download folder also includes an email list: every student and family address ticked in the
+review step, and nothing else, separated by semicolons and with no duplicates, ready to copy
+and paste into BCC.
+
+## Updated WSLP (WSLP & MPR Maker web app)
+The WSLP is a plan for the whole school year. It is revised only when a student's schedule changes.
+| Field | Rule |
+| --- | --- |
+| File and PDF title | `Updated WLSP <Month Year> <Student Name>` (month of the revision) |
+| Which students | Only the students the teacher ticks |
+| Start date (rolling enrollment) | Typed by the teacher for each student. Never filled in, defaulted or changed by the app; kept when an export is re-uploaded. Printed on the revision record and in the Start Date box on every page of the district form (the template's printed 9/3/2026 was removed; the original is `templates/WSLP_26-27_Template_original.pdf`). Missing = flagged before building. |
+| Import from earlier WSLPs | Step 1 accepts earlier "Updated WLSP ..." PDFs or the downloaded .zip (several at once; the newest revision of each student wins). Each PDF carries its data inside the file, so the next import brings back the start date, CEDARS codes, credits, teachers, weekly hours, standards answers and courses dropped earlier. It only fills blanks: a start date or anything typed is never replaced. PDFs made before this feature give back the start date only. |
+| Title month | The month in every title, file and folder name is the month of the revision date (changing the revision date changes it). Each PDF's keywords also record "WLSP updated <Month Year>" and the exact revision date. |
+| Added course start date | Typed by the teacher; blank until entered; flagged if missing. |
+| Course changes | Unticked course = Removed (dated with the revision date). "Added now" = Added, with its start date. Everything else = Continuing. |
+| Course list | Semester 1 page for September to January, Semester 2 page for February to June (the teacher can switch). First six courses on the form, the rest on a continuation page. |
+| CEDARS code | Taken from the end of the Edgenuity course name when present (e.g. `WA04101`); otherwise the teacher types it. Every course needs one. |
+| Credit / teacher / weekly hours | 0.5 credit, the teacher's name and 5 hours per course by default, all editable. The revision record shows only the total estimated weekly hours for all courses, in its heading. |
+| Description / text | Every Edgenuity course: Required Course Description/Syllabus = "See Program of Studies" (linked to the district Program of Studies); Text Used for Course = "Edgenuity Online". |
+| Standards | "Meets WA learning standards" and "Meets district graduation requirements" default to Yes per course; untick when a course does not. |
+| Semester grade column | Blank unless "Fill in semester grades" is ticked (end of semester). |
+| Birthdate | Never filled in (birthdates are not copied from Skyward). |
+| On the MPR vs on the plan | Separate boxes. "On MPR" leaves a course off this month's report only; "On plan" removes it from the WSLP. Contract classes added for the MPR also appear on the WSLP (type their CEDARS code). |
+| Which students get a WSLP | Every student by default. Untick "Put an updated WSLP in ... folder" for a student whose plan isn't changing; their folder then holds the MPR only. |
+
+## The download folder
+| Item | Where |
+| --- | --- |
+| Main folder | `WSLP-MPR DV <LastName> <Month Year>` |
+| One folder per student | `<Student Name> <Month Year>/` holding `<LastName> - <Month Year> - MPR.pdf` and `Updated WLSP <Month Year> <Student Name>.pdf` |
+| Side products (main folder) | `EMAIL LIST <Month Year>.pdf` (every ticked student and family address, for BCC), `MPR SUMMARY <Month Year>.pdf` (intervention plans, watch list, attendance), `WSLP SUMMARY <Month Year>.pdf` (what changed, what to fix), `VERIFICATION <Month Year>.txt` |
+| Review PDF (separate download) | Every MPR and WSLP in one file, in student order |
