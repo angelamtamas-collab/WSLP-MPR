@@ -223,8 +223,8 @@ for(var j=0;j<w.length;j+=16){var a=H.slice(0),W=[];for(i=0;i<64;i++){if(i<16)W[
 var e=a[4],t1=a[7]+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+((e&a[5])^(~e&a[6]))+K[i]+W[i],c=a[0],t2=((c>>>2|c<<30)^(c>>>13|c<<19)^(c>>>22|c<<10))+((c&a[1])^(c&a[2])^(a[1]&a[2]));a.pop();a.unshift((t1+t2)|0);a[4]=(a[4]+t1)|0}for(i=0;i<8;i++)H[i]=(H[i]+a[i])|0}
 return H.map(function(v){return(v>>>0).toString(16).padStart(8,'0')}).join('')}
 
-  // Staff password hashes. The MPR Maker and WSLP Maker passwords both open this app.
-  var HASHES=['f3262f90256825fe9769fc5f7672c7333a86a73b1d3d333c1cc04d326a0f4424','a5b7917f7c3c4ade04d7a5eaa66ebf95be32a7d81e1ee303f53ccadb0d0911f2'];
+  // Staff password hash (SHA-256). To change the password, replace it and rebuild.
+  var HASHES=['b4863d8b7d21acbf27ae8626891932f9d039e4518012c6919dc77d5b334f75a0'];
   var form=document.getElementById('gateForm'),pw=document.getElementById('gatePw'),msg=document.getElementById('gateMsg');
   function unlock(){try{sessionStorage.setItem('wslpMprUnlocked','1')}catch(err){}document.documentElement.classList.remove('locked');pw.value='';window.scrollTo(0,0);}
   form.addEventListener('submit',function(e){

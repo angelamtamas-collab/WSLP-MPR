@@ -47,8 +47,7 @@ Rules for every field: `docs/RULES.md`. How the WSLP lines up with WAC 392-550-0
 **This repository contains no student data, and it must stay that way.** See "Keeping it clean" below.
 
 ## Option A: the web app (any browser, no AI account needed)
-Open **https://angelamtamas-collab.github.io/WSLP-MPR/** (it asks for the staff password; the MPR Maker
-and WSLP Maker passwords both work). Everything stays in your browser tab. You can also download
+Open **https://angelamtamas-collab.github.io/WSLP-MPR/** (it asks for the staff password). Everything stays in your browser tab. You can also download
 `app/index.html` and double-click it to open it in Chrome.
 
 ## Option B: with ChatGPT, Gemini or Claude

@@ -18,9 +18,8 @@ Live site (GitHub Pages): https://angelamtamas-collab.github.io/WSLP-MPR/
 
 Courses carry two separate flags: `keep` (on this month's MPR) and `plan` (on the WSLP).
 
-The staff password is checked against SHA-256 hashes in `source/index.html` (search for `HASHES`).
-The MPR Maker and WSLP Maker passwords both work. To change it, replace the hashes with the hash of
-the new password and rebuild.
+The staff password is checked against a SHA-256 hash in `source/index.html` (search for `HASHES`).
+To change it, replace the hash with the hash of the new password and rebuild.
 
 The WSLP template is `templates/WSLP_26-27_Template.pdf`; the build script embeds it. Text is placed
 at fixed positions measured from that file (`WT` in `mpr-core.js`), so a new year's template with a
